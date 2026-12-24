@@ -1,6 +1,6 @@
 ﻿# Pão Kentinho Backend
 
-REST API for a bakery production tracking application. It manages bread types and bake batches, and exposes each batch''s scheduled ready time.
+REST API for a bakery production tracking application. It manages bread types and bake batches, and exposes each batch's scheduled ready time.
 
 The companion static frontend is available at [PaoKentinhoFront](https://github.com/jorgetorresjr/PaoKentinhoFront).
 
@@ -23,17 +23,11 @@ The companion static frontend is available at [PaoKentinhoFront](https://github.
 
 - JDK 17 or later
 - MySQL Server
-- Git (to clone the repository)
+- Git
 
 ## Database setup
 
-The application connects to a local MySQL database named `paokentinho`. Create the database and tables using the repository''s `ScriptBD` file, or run:
-
-```sql
-CREATE DATABASE paokentinho;
-```
-
-The application currently has `spring.jpa.hibernate.ddl-auto=update`, but its repositories use JDBC and expect the `pao` and `fornada` tables. Create those tables with `ScriptBD` before starting the API.
+The application connects to a local MySQL database named `paokentinho`. Run the repository's `ScriptBD` file to create the database and required tables. The repositories use JDBC and expect the `pao` and `fornada` tables.
 
 Configure the connection in `src/main/resources/application.properties`:
 
@@ -43,11 +37,11 @@ spring.datasource.username=YOUR_MYSQL_USER
 spring.datasource.password=YOUR_MYSQL_PASSWORD
 ```
 
-Update the username and password to match your local MySQL account.
+Set the username and password for your local MySQL account.
 
 ## Run locally
 
-From the repository root, use the Gradle wrapper:
+From the repository root, use the Gradle wrapper.
 
 Windows:
 
@@ -87,8 +81,6 @@ Content-Type: application/json
 }
 ```
 
-### Data shape
-
 A bread type uses the fields `id`, `tipo`, `descricao`, and `tempoForno`. A batch includes `id`, a nested `pao` object, and `horarioSaida` in `HH:mm:ss` format. The status endpoint wraps each batch in a `FornadaDTO` with `fornada`, `pronto`, and `minRestantes`.
 
 ## Frontend
@@ -106,4 +98,3 @@ The static pages use `http://localhost:8080` as their API base URL. Start this b
 ## License
 
 No license file is currently included in this repository.
-
